@@ -82,9 +82,12 @@ add_action( 'admin_post_pkw_tetapan', function () {
 			$n = pkw_text( $_POST['nama_masjid'] ?? '', 150 );
 			if ( mb_strlen( $n ) >= 2 ) { $s['nama_masjid'] = $n; }
 			$s['fontawesome'] = in_array( $_POST['fontawesome'] ?? '', [ 'auto', 'cdn', 'off' ], true ) ? $_POST['fontawesome'] : 'auto';
-			if ( current_user_can( 'manage_options' ) ) { $s['padam_data'] = empty( $_POST['padam_data'] ) ? 0 : 1; }
+			if ( current_user_can( 'manage_options' ) ) {
+				$s['padam_data'] = empty( $_POST['padam_data'] ) ? 0 : 1;
+				$s['ip_sumber']  = in_array( $_POST['ip_sumber'] ?? '', [ 'remote', 'cloudflare', 'xff' ], true ) ? $_POST['ip_sumber'] : 'remote';
+			}
 			update_option( 'pkw_settings', $s, false );
-			pkw_log( 0, 'tetapan', 'umum: ' . $s['nama_masjid'] . ', fa=' . $s['fontawesome'] . ', padam_data=' . $s['padam_data'] );
+			pkw_log( 0, 'tetapan', 'umum: ' . $s['nama_masjid'] . ', fa=' . $s['fontawesome'] . ', padam_data=' . $s['padam_data'] . ', ip_sumber=' . ( $s['ip_sumber'] ?: 'remote' ) );
 			pkw_back( $back, 'Tetapan disimpan.' );
 		case 'kariah':
 			$s = pkw_settings();

@@ -27,7 +27,26 @@ function pkw_settings() {
 		'nama_masjid'  => get_bloginfo( 'name' ),
 		'fontawesome'  => 'auto', // auto | cdn | off
 		'padam_data'   => 0,      // drop tables on plugin delete
+		'ip_sumber'    => '',     // audit-trail IP: remote | cloudflare | xff ('' = not chosen yet, same as remote)
 	] );
+}
+
+/**
+ * Visitor IP for the audit trail, per Tetapan → "Sumber alamat IP". Proxy headers can be forged, so they are opt-in:
+ *  remote     — REMOTE_ADDR only (default).
+ *  cloudflare — CF-Connecting-IP (only safe when the server accepts traffic from Cloudflare alone).
+ *  xff        — last X-Forwarded-For entry (the one the nearest proxy added), only when REMOTE_ADDR is a private/loopback proxy.
+ */
+function pkw_client_ip() {
+	$valid  = fn( $v ) => (string) filter_var( trim( (string) $v ), FILTER_VALIDATE_IP );
+	$remote = $valid( $_SERVER['REMOTE_ADDR'] ?? '' );
+	$mode   = pkw_settings()['ip_sumber'];
+	if ( 'cloudflare' === $mode ) { return $valid( $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '' ) ?: $remote; }
+	if ( 'xff' === $mode && $remote && ! filter_var( $remote, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+		$hops = explode( ',', (string) ( $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '' ) );
+		return $valid( end( $hops ) ) ?: $remote;
+	}
+	return $remote;
 }
 
 /* ------------------------------------------------------------- private files (inherits uploads/pk-private block) */

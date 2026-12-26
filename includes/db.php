@@ -141,8 +141,7 @@ function pkw_tutup_list() {
 
 function pkw_log( $tx_id, $tindakan, $butiran = '' ) {
 	global $wpdb;
-	$ip = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : ( $_SERVER['REMOTE_ADDR'] ?? '' );
-	$wpdb->insert( pkw_t( 'log' ), [ 'transaksi_id' => (int) $tx_id, 'user_id' => get_current_user_id(), 'tindakan' => $tindakan, 'butiran' => mb_substr( (string) $butiran, 0, 2000 ), 'ip' => mb_substr( $ip, 0, 45 ), 'created_at' => pkw_now() ] );
+	$wpdb->insert( pkw_t( 'log' ), [ 'transaksi_id' => (int) $tx_id, 'user_id' => get_current_user_id(), 'tindakan' => $tindakan, 'butiran' => mb_substr( (string) $butiran, 0, 2000 ), 'ip' => pkw_client_ip(), 'created_at' => pkw_now() ] );
 }
 function pkw_log_list( $limit = 50, $tx_id = 0 ) {
 	global $wpdb;

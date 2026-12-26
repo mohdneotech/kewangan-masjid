@@ -51,6 +51,7 @@ Plugin WordPress untuk **Bendahari masjid atau surau** — rekod penerimaan & pe
 4. Buka halaman itu → tab **Tetapan**:
    - isi **nama masjid/surau** (tajuk penyata)
    - kemas kini **akaun bank & tunai** dan masukkan **baki awal** sebenar pada tarikh mula (cth. baki penyata bank pada 1 Januari)
+   - **Sumber alamat IP** (jejak audit) — pilih *Cloudflare* hanya jika pelayan menerima trafik dari Cloudflare sahaja
 5. wp-admin → **Pengguna** → sunting pengguna:
    - beri peranan **Bendahari**, *atau*
    - di bahagian **Laporan Kewangan** pilih *Lihat sahaja* / *Bendahari* untuk AJK sedia ada
