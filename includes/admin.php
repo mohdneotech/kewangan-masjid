@@ -46,3 +46,9 @@ add_action( 'admin_notices', function () {
 	delete_transient( 'pkw_activated' );
 	echo '<div class="notice notice-success is-dismissible"><p><strong>Kewangan Masjid diaktifkan.</strong> Halaman dalaman telah dicipta: <a href="' . esc_url( pkw_page_url() ) . '">' . esc_html( pkw_page_url() ) . '</a>. Langkah seterusnya: <a href="' . esc_url( pkw_page_url( [ 'tab' => 'tetapan' ] ) ) . '">isi nama masjid, akaun bank &amp; baki awal</a>, kemudian beri peranan <strong>Bendahari</strong> kepada pengguna yang berkenaan (Pengguna → Sunting).</p></div>';
 } );
+
+/* Behind Cloudflare but the audit-trail IP source was never chosen: ask an admin to pick one. */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_options' ) || pkw_settings()['ip_sumber'] || empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) { return; }
+	echo '<div class="notice notice-warning"><p><strong>Kewangan Masjid:</strong> laman ini nampaknya menggunakan Cloudflare. Pilih <em>Sumber alamat IP</em> di <a href="' . esc_url( pkw_page_url( [ 'tab' => 'tetapan' ] ) ) . '">Tetapan</a> supaya jejak audit merekod alamat IP sebenar pengguna.</p></div>';
+} );

@@ -345,7 +345,12 @@ function pkw_tab_tetapan( $edit ) {
 	echo '<input type="hidden" name="action" value="pkw_tetapan"><input type="hidden" name="op" value="umum"><div class="pkw-row"><label>Nama masjid / surau (tajuk penyata) <input type="text" name="nama_masjid" maxlength="150" required value="' . esc_attr( $s['nama_masjid'] ) . '"></label><label>Ikon Font Awesome <select name="fontawesome">';
 	foreach ( [ 'auto' => 'Auto (muat jika tema tiada)', 'cdn' => 'Sentiasa muat dari CDN', 'off' => 'Jangan muat' ] as $k => $l ) { echo '<option value="' . $k . '"' . selected( $s['fontawesome'], $k, false ) . '>' . $l . '</option>'; }
 	echo '</select></label></div>';
-	if ( current_user_can( 'manage_options' ) ) { echo '<label class="pkw-chk"><input type="checkbox" name="padam_data" value="1"' . checked( (int) $s['padam_data'], 1, false ) . '> Padam semua rekod kewangan apabila plugin <em>dipadam</em> (bukan nyahaktif)</label>'; }
+	if ( current_user_can( 'manage_options' ) ) {
+		echo '<label>Sumber alamat IP (jejak audit) <select name="ip_sumber">';
+		foreach ( [ 'remote' => 'REMOTE_ADDR (lalai — kebanyakan hos)', 'cloudflare' => 'Cloudflare — CF-Connecting-IP', 'xff' => 'Proksi songsang tempatan — X-Forwarded-For' ] as $k => $l ) { echo '<option value="' . $k . '"' . selected( $s['ip_sumber'] ?: 'remote', $k, false ) . '>' . $l . '</option>'; }
+		echo '</select></label><p class="pkw-muted">Pilih Cloudflare hanya jika pelayan anda menerima trafik dari Cloudflare sahaja — jika tidak, alamat IP dalam jejak audit boleh dipalsukan. IP anda sekarang direkod sebagai <strong>' . esc_html( pkw_client_ip() ?: '—' ) . '</strong>.</p>';
+		echo '<label class="pkw-chk"><input type="checkbox" name="padam_data" value="1"' . checked( (int) $s['padam_data'], 1, false ) . '> Padam semua rekod kewangan apabila plugin <em>dipadam</em> (bukan nyahaktif)</label>';
+	}
 	echo '<div><button class="btn btn-sm btn-outline-success">Simpan</button></div></form></section>';
 	echo '<div class="pkw-grid2"><section class="pkw-card"><h3>Akaun &amp; baki awal</h3><p class="pkw-muted">Masukkan baki sebenar setiap akaun pada tarikh mula (cth. baki penyata bank pada 1 Januari). Semua laporan dikira dari tarikh ini.</p>';
 	foreach ( array_merge( pkw_akaun(), [ [ 'id' => 0, 'nama' => '', 'butiran' => '', 'baki_awal' => '0.00', 'tarikh_mula' => current_time( 'Y' ) . '-01-01', 'aktif' => 1 ] ] ) as $a ) {
