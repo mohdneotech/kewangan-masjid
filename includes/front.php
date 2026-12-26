@@ -60,7 +60,8 @@ function pkw_render() {
 	$edit = pkw_can_edit();
 	$tabs = [ 'ringkasan' => [ 'Ringkasan', 'fa-chart-pie' ], 'transaksi' => [ 'Transaksi', 'fa-list' ], 'penyata' => [ 'Penyata', 'fa-file-invoice' ], 'audit' => [ 'Jejak Audit', 'fa-clock-rotate-left' ] ];
 	if ( $edit ) { $tabs['tetapan'] = [ 'Tetapan', 'fa-gear' ]; }
-	$tab = isset( $tabs[ $_GET['tab'] ?? '' ] ) ? $_GET['tab'] : 'ringkasan';
+	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+	$tab = isset( $tabs[ $tab ] ) ? $tab : 'ringkasan';
 
 	ob_start();
 	$u = wp_get_current_user();
